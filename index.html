@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101513">
+  <link rel="icon" href="data:,">
+  <title>Graveyard Dice — Push Your Luck</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="fog fog-one"></div><div class="fog fog-two"></div>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Graveyard Dice home"><span class="brand-skull">☠</span><span>CRYPT<span class="brand-dot">.</span>ROLL</span></a>
+      <div class="round-pill"><span class="live-dot"></span><span id="round-label">NIGHT 01 · ROUND 1</span></div>
+      <button class="sound-button" id="sound-toggle" aria-label="Toggle sound" title="Toggle sound">♫ <span>SOUND ON</span></button>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow"><span class="eyebrow-line"></span> THE GRAVEYARD IS HUNGRY <span class="eyebrow-line"></span></div>
+      <h1>GRAVEYARD <span>DICE</span></h1>
+      <p>Feast on brains. Dodge the blasts. <b>How far will you push?</b></p>
+    </section>
+
+    <section class="scoreboard" aria-label="Scoreboard">
+      <article class="score-card player-card" id="player-score-card">
+        <div class="avatar avatar-player"><span>♟</span><i class="eye eye-a"></i><i class="eye eye-b"></i></div>
+        <div class="score-info"><div class="player-name">YOU <span class="turn-tag" id="player-turn-tag">YOUR TURN</span></div><div class="banked-line"><strong id="player-banked">0</strong><span>BANKED BRAINS</span></div></div>
+        <div class="score-skull">☠</div>
+      </article>
+      <div class="score-divider"><span>VS</span></div>
+      <article class="score-card rival-card" id="ai-score-card">
+        <div class="avatar avatar-rival"><span>♟</span><i class="eye eye-a"></i><i class="eye eye-b"></i></div>
+        <div class="score-info"><div class="player-name">GRIM JIM <span class="turn-tag rival-tag" id="ai-turn-tag">WAITING</span></div><div class="banked-line"><strong id="ai-banked">0</strong><span>BANKED BRAINS</span></div></div>
+        <div class="score-skull">☠</div>
+      </article>
+      <div class="target-marker"><span>FIRST TO</span><b>13</b><span>BRAINS</span></div>
+    </section>
+
+    <section class="table-scene">
+      <div class="table-top">
+        <div class="grave grave-left"><span>RIP</span><i></i></div><div class="grave grave-right"><span>RIP</span><i></i></div>
+        <div class="moon"></div><div class="bat bat-one">⌁</div><div class="bat bat-two">⌁</div>
+        <div class="tree tree-left"><i></i><i></i><i></i></div><div class="tree tree-right"><i></i><i></i><i></i></div>
+        <div class="table-layout">
+          <aside class="cup-zone">
+            <div class="zone-label"><span class="tiny-star">✦</span> THE CUP <span class="tiny-star">✦</span></div>
+            <div class="cup" id="dice-cup" aria-label="Wooden dice cup"><div class="cup-rim"></div><div class="cup-inside">?</div><div class="cup-band"></div><div class="cup-base"></div><div class="cup-handle"></div></div>
+            <div class="cup-count"><b id="cup-count">13</b> <span>DICE LEFT</span></div>
+            <div class="dice-key"><span><i class="key-dot green"></i> EASY <b>6</b></span><span><i class="key-dot yellow"></i> MEDIUM <b>4</b></span><span><i class="key-dot red"></i> HARD <b>3</b></span></div>
+          </aside>
+
+          <div class="mat-zone">
+            <div class="zone-label"><span class="tiny-star">✦</span> THE ROLLING MAT <span class="tiny-star">✦</span></div>
+            <div class="mat" id="rolling-mat">
+              <div class="mat-stitch"></div>
+              <div class="mat-hint" id="mat-hint"><span class="hint-skull">☠</span><b>THE DEAD DON'T WAIT</b><small>Draw 3 dice and tempt fate...</small></div>
+              <div class="dice-row" id="dice-row" aria-live="polite"></div>
+              <div class="mat-stamp">NO REST FOR THE WICKED</div>
+            </div>
+            <div class="turn-meters">
+              <div class="meter brain-meter"><span class="meter-icon">▣</span><span class="meter-label">THIS TURN</span><strong id="turn-brains">0</strong><span class="meter-unit">BRAINS</span></div>
+              <div class="meter blast-meter"><span class="meter-icon">✹</span><span class="meter-label">BLASTS TAKEN</span><strong id="turn-blasts">0</strong><div class="blast-track" id="blast-track"><i></i><i></i><i></i></div></div>
+            </div>
+          </div>
+
+          <aside class="rules-card">
+            <div class="rules-head"><span>FIELD NOTES</span><span>✦</span></div>
+            <div class="rule-row"><span class="rule-symbol brain-symbol">▣</span><p><b>BRAIN</b><small>Keep it. Bank it when you stop.</small></p></div>
+            <div class="rule-row"><span class="rule-symbol feet-symbol">»</span><p><b>FOOTSTEPS</b><small>Keep these dice to roll again.</small></p></div>
+            <div class="rule-row"><span class="rule-symbol blast-symbol">✹</span><p><b>SHOTGUN</b><small>3 blasts and your turn is gone.</small></p></div>
+            <div class="risk-note"><span>⚠</span> A brave corpse is a rich corpse.</div>
+          </aside>
+        </div>
+        <div class="table-bottom"><span>☠ &nbsp; EST. 1893</span><span>ROLL THE BONES. CLAIM THE BRAINS.</span><span>☠ &nbsp; NO REFUNDS</span></div>
+      </div>
+    </section>
+
+    <section class="action-area">
+      <div class="status-message" id="status-message"><span class="status-icon">☠</span><span id="status-text">Your hunger is showing. Draw three dice to begin.</span></div>
+      <div class="actions"><button class="btn btn-roll" id="roll-button"><span class="btn-die">⚄</span><span><b>ROLL</b><small>LET THE BONES FALL</small></span><span class="btn-arrow">→</span></button><button class="btn btn-bank" id="bank-button" disabled><span class="bank-icon">▣</span><span><b>STOP &amp; BANK</b><small>CLAIM YOUR BRAINS</small></span></button></div>
+      <div class="turn-note" id="turn-note">A turn ends at 3 shotgun blasts. Keep your footsteps to roll them again.</div>
+    </section>
+    <footer><span>MADE FOR MONSTERS <b>✦</b> PLAY YOUR LUCK</span><button id="new-game">↻ &nbsp; NEW GAME</button><span class="footer-version">13 DICE · 1 WINNER</span></footer>
+  </main>
+  <div class="modal-backdrop hidden" id="result-modal"><div class="result-modal"><div class="modal-skull">☠</div><div class="modal-kicker">THE GRAVEYARD HAS DECIDED</div><h2 id="result-title">YOU WIN!</h2><p id="result-copy"></p><button class="btn btn-roll" id="play-again"><span class="btn-die">⚄</span><span><b>PLAY AGAIN</b><small>THE DEAD NEVER LEARN</small></span><span class="btn-arrow">→</span></button></div></div>
+  <div class="toast" id="toast" aria-live="polite"></div>
+  <script src="game.js"></script>
+</body>
+</html>
