@@ -112,7 +112,17 @@ const ray=new THREE.Raycaster();ray.far=6;
 function forward(){return new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)).normalize()}
 function right(){return new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw)).normalize()}
 function solidAt(x,y,z){const gx=Math.floor(x),gy=Math.floor(y),gz=Math.floor(z);return world.has(key(gx,gy,gz))}
-function canStand(nx,ny,nz){for(let dx=-.28;dx<=.28;dx+=.56)for(let dz=-.28;dz<=.28;dz+=.56)if(solidAt(nx+dx,ny-.95,nz+dz)||solidAt(nx+dx,ny,nz+dz)||solidAt(nx+dx,ny-.5,nz+dz))return false;return true}
+function playerBodyClear(nx,ny,nz){
+ for(let dx=-.28;dx<=.28;dx+=.56)for(let dz=-.28;dz<=.28;dz+=.56){
+  if(solidAt(nx+dx,ny-.95,nz+dz)||solidAt(nx+dx,ny-.35,nz+dz)||solidAt(nx+dx,ny+.55,nz+dz))return false;
+ }
+ return true;
+}
+function groundAt(x,y,z){
+ for(let dx=-.28;dx<=.28;dx+=.56)for(let dz=-.28;dz<=.28;dz+=.56)
+  if(solidAt(x+dx,y-.95,z+dz)||solidAt(x+dx,y-1.05,z+dz))return true;
+ return false;
+}
 function jump(){if(player.grounded){player.vy=7.2;player.grounded=false}}
 
 renderer.domElement.addEventListener('click',()=>{if(started&&matchMedia('(pointer:fine)').matches)renderer.domElement.requestPointerLock?.()});
@@ -154,9 +164,30 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
  if(started){let mx=(keys.KeyD?1:0)-(keys.KeyA?1:0)+joy.x,mz=(keys.KeyW?1:0)-(keys.KeyS?1:0)-joy.y;
   const len=Math.hypot(mx,mz);if(len>1){mx/=len;mz/=len}
   const f=forward(),r=right(),nx=player.x+(f.x*mz+r.x*mx)*4.3*dt,nz=player.z+(f.z*mz+r.z*mx)*4.3*dt;
-  if(canStand(nx,player.y,nz))player.x=nx;if(canStand(player.x,player.y,nz))player.z=nz;
-  player.vy-=17*dt; let ny=player.y+player.vy*dt, blocks=canStand(player.x,ny,player.z); 
-  if(blocks){player.y=ny}else if(player.vy<0){player.grounded=true;player.vy=0;for(let y=Math.floor(player.y);y>=-2;y--)if(solidAt(player.x,y-.95,player.z)){player.y=y+1.95;break}}else player.vy=0;
+  if(playerBodyClear(nx,player.y,nz))player.x=nx;if(playerBodyClear(player.x,player.y,nz))player.z=nz;
+
+  const oldY=player.y;
+  player.vy-=17*dt;
+  const ny=player.y+player.vy*dt;
+  if(playerBodyClear(player.x,ny,player.z)){
+   player.y=ny;
+   player.grounded=false;
+  }else if(player.vy<0){
+   player.grounded=true;
+   player.vy=0;
+   const footFloor=Math.floor(oldY-.95);
+   let snapped=false;
+   for(let y=footFloor;y>=-2;y--){
+    if(solidAt(player.x,y,player.z)||solidAt(player.x-.28,y,player.z-.28)||solidAt(player.x+.28,y,player.z+.28)){
+     player.y=y+1.95;snapped=true;break;
+    }
+   }
+   if(!snapped)player.grounded=false;
+  }else{
+   player.vy=0;
+  }
+
+  if(player.grounded&&!groundAt(player.x,player.y,player.z))player.grounded=false;
   if(player.y<-12){player.x=0;player.z=0;player.y=h(0,0)+2;player.vy=0}
  }
  camera.position.set(player.x,player.y,player.z);renderer.render(scene,camera);
