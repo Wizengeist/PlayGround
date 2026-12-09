@@ -68,6 +68,10 @@
     state.cup.push(...outcomes.filter(d=>d.outcome!=='feet').map(({id,color})=>({id,color})));
     state.lastDice=[...state.feet.map(d=>({...d,outcome:'feet',kept:true})),...outcomes.filter(d=>d.outcome!=='feet')];
     render();
+    document.querySelectorAll('#dice-row .die').forEach((die,index)=>{
+      die.style.setProperty('--roll-index',index);
+      die.style.animationDelay=`${index*.08}s`;
+    });
     $('rolling-mat').classList.add('rolling');
     $('dice-cup').classList.add('shake');
     soundRoll();
